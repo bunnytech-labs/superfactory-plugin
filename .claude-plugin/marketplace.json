@@ -1,0 +1,13 @@
+{
+  "name": "superfactory",
+  "owner": {
+    "name": "Superfactory"
+  },
+  "plugins": [
+    {
+      "name": "superfactory",
+      "source": "./superfactory",
+      "description": "Superfactory in Claude Code: /superfactory sets the folder up in Superfactory and opens it in the browser; in superfactory-claude, a band above the prompt (the project, its agents at work, what needs you, Open Superfactory) and a pane of the running agents."
+    }
+  ]
+}

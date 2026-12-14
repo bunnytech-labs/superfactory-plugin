@@ -1,0 +1,16 @@
+{
+  "name": "superfactory",
+  "displayName": "Superfactory",
+  "version": "0.4.31",
+  "description": "Superfactory in Claude Code: /superfactory sets the folder up in Superfactory and opens it in the browser; in superfactory-claude, a band above the prompt (the project, its agents at work, what needs you, Open Superfactory) and a pane of the running agents.",
+  "author": {
+    "name": "Superfactory"
+  },
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "keywords": [
+    "superfactory",
+    "agents",
+    "claude-code"
+  ]
+}
