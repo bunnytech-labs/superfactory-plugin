@@ -52,10 +52,19 @@ export async function fetchStatus($: Engine, source: { url: string; authorizatio
   return answer?.ok ? (JSON.parse(answer.text) as Status) : undefined;
 }
 
+/** Whether `url` is a web page (http or https): the only links the plugin shows or opens. */
+export function isWebPage(url: string): boolean {
+  try {
+    const { protocol } = new URL(url);
+    return protocol === "https:" || protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 /** Opens `url` in the person's browser, as their system opens a link: a web page only, never a shell. */
 export async function openInBrowser($: Engine, url: string): Promise<void> {
-  const { protocol } = new URL(url);
-  if (protocol !== "https:" && protocol !== "http:") return;
+  if (!isWebPage(url)) return;
   const { sysname } = await $.session.machine();
   const argv =
     sysname === "Darwin"

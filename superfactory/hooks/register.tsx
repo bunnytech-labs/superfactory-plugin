@@ -6,7 +6,7 @@
 import type { Register } from "claude-code";
 
 import type { Agent, Status } from "../types";
-import { fetchStatus, keepStatus, lastStatus, openInBrowser, statusSource } from "./status";
+import { fetchStatus, isWebPage, keepStatus, lastStatus, openInBrowser, statusSource } from "./status";
 import { registerSuperfactoryCommand, SUPERFACTORY_COMMAND } from "./superfactory-command";
 
 const PANE = "superfactory-agents";
@@ -96,7 +96,11 @@ export const register: Register = (on) => {
         {agents.length === 0 && <Text dimColor>No agent is at work.</Text>}
         {agents.map((agent) => (
           <Box key={agent.taskId ?? agent.name}>
-            {agent.url ? <Link href={agent.url} label={agent.name} /> : <Text bold>{agent.name}</Text>}
+            {agent.url && isWebPage(agent.url) ? (
+              <Link href={agent.url} label={agent.name} />
+            ) : (
+              <Text bold>{agent.name}</Text>
+            )}
             {agent.title && <Text> {agent.title}</Text>}
             <Text dimColor> · {[STATE_WORDS[agent.state], agent.machine].filter(Boolean).join(" · ")}</Text>
           </Box>
